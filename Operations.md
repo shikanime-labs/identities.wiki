@@ -2,7 +2,7 @@
 
 # Identities — Operations
 
-## Compose
+## Composition
 
 Import sops-nix and the identities module, then switch identities on and
 scope them by path:
@@ -28,7 +28,7 @@ picks the identity per working directory.
 
 - Encrypted values live in `secrets/<name>.enc.yaml`, encrypted with the repo
   age key.
-- Edit: `sops secrets/<name>.enc.yaml` (the devenv shell ships SOPS).
+- Edit: `sops secrets/<name>.enc.yaml`. The devenv shell ships SOPS.
 
 ## Development
 
