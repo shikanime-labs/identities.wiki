@@ -39,3 +39,5 @@ nix flake check
 ```
 
 Commit style: plain-text capitalized title, no conventional-commit prefix.
+PRs use the org default template from `shikanime-labs/.github`; the repo
+ships no local template.
