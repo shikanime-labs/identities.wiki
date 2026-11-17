@@ -29,8 +29,13 @@ before changing module options or adding an identity.
 
 Each identity declares its own sops secrets: name, email, GPG key, and SSH
 signing key. The shikanime identity also declares GitHub and GitLab tokens.
-Each identity generates includable fragments via sops templates. SSH signing
-is fixed by the modules.
+Each identity generates includable fragments via sops templates. The git and
+jj templates receive the signing key as the **path** to the sops-rendered
+secret file (`config.sops.secrets.<identity>-ssh-signing-key.path`), not the
+secret contents — git (`gpg.format=ssh`) and jj (`signing.backend=ssh`) both
+expect a file path. The stored secret value must be an OpenSSH **private**
+key blob; verify with `ssh-keygen -y` against the public key registered on
+the matching account.
 
 ## Option Shape
 
