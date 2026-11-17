@@ -15,7 +15,9 @@ modules/home/
 ```
 
 Consumers import `identities.homeModules.default` alongside
-`sops-nix.homeModules.default`.
+`sops-nix.homeModules.default`. The full usage snippet, options reference and
+file tree are canonical in `docs/identities.md` in the repository — read it
+before changing module options or adding an identity.
 
 ## Personas
 
@@ -32,14 +34,23 @@ is fixed by the modules.
 
 ## Option Shape
 
+Top level (`modules/home/identities.nix`):
+
 - `identities.enable` — global toggle
+- `identities.autoEnable` — default-on toggle that derives the per-tool
+  defaults below from `programs.git.enable` / `programs.jujutsu.enable`
+- `identities.<git|jj|ghstack|glab>.enable` / `.extraConfig` — per-tool
+  defaults for all enabled identities
+
+Per identity (`modules/home/<name>.nix`):
+
 - `identities.<name>.enable` — per-identity toggle
 - `identities.<name>.git.enable` / `.jj.enable` — per-tool output control
 - `identities.<name>.git.condition` — Git include condition for
   path-scoped identity switching
 - `identities.<name>.git.extraConfig` / `.jj.extraConfig` — merged into the
   generated config
-- `identities.shikanime.ghstack.*` / `.glab.*` — global defaults for those
+- `identities.<name>.ghstack.*` / `.glab.*` — per-identity config for those
   tools. The module fixes the host and token fields
 
 Design inspired by Catppuccin/nix.
