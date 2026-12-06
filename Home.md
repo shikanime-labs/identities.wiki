@@ -12,3 +12,10 @@ fragments.
 
 - [Architecture](Architecture) — module layout, identities, option shape
 - [Operations](Operations) — composition, secrets handling, development
+
+## Contribution
+
+Blank issues are disabled (`.github/ISSUE_TEMPLATE/config.yml`). Usage
+questions go to
+[manifests Discussions](https://github.com/shikanime-labs/manifests/discussions)
+via the Question contact link.
